@@ -1,5 +1,7 @@
-Welcome to the PAMGuard wiki!
+Welcome to the PAMGuard wiki
 
-[[Command Line options|Command-Line]]
+[About PAMGuard](PAMGuard)
+
+[[Command Line options|Command-Line-Options]]
 
 [[Terminal and UDP Commands|UDP Commands]]
