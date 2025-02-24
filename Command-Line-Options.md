@@ -1,6 +1,8 @@
 ## Command Line Options
 
 PAMGuard can be launched with a number of command line options which will control it's behaviour once running. 
+Apart from the -v option to launch [PAMGuard Viewer Mode](https://www.pamguard.org/olhelp/overview/PamMasterHelp/docs/viewerMode.html) 
+these are generally only needed for specialised operations, such as running with a watchdog, or are used by the batch processor module. 
 
 Some of these are under development and may not be currently available or stable. 
 
