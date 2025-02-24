@@ -1,7 +1,7 @@
 ## UDP and Terminal commands to PAMGuard
 
 Terminal commands and UDP commands are the same and can be entered at the terminal or can be sent via UDP if PAMGuard
-is launched with the -port #### [[command line option|Command-Line]].
+is launched with the -port #### [[command line options|Command-Line-Options]].
 
 Commands are all in plain text format and will also all return a response in plain text. If the command is issued from the terminal
 the reply will display in the terminal. If sent via UDP, the sending software should read the network socket to retrieve the returned
