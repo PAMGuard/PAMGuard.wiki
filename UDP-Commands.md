@@ -9,6 +9,8 @@ datatgram.
 
 Some commands require no additional arguments, others require arguments and may also require a module type and a module name. In these instances wild card characters (*) can be used and the command will be sent to all modules satisfying those matches. In many instances, this will not make sense if a particular command is sent to an inappropriate module. 
 
+As with the [command line options](command-line-options), these are generally only needed for specialised operations, such as running with a watchdog, or are used by the batch processor module.
+
 List of Commands
 
 | Command | Purpose | Options / additional parameters | 
