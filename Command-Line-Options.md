@@ -1,0 +1,26 @@
+## Command Line Options
+
+PAMGuard can be launched with a number of command line options which will control it's behaviour once running. 
+
+Some of these are under development and may not be currently available or stable. 
+
+| Option | Purpose |
+| ------ | ------- |
+| -v | run in Viewer mode |
+| -m | run in mixed mode |
+| -nogui | run without the graphical user interface |
+| -debugout | additional debug output to console |
+| -psf "*******" | launch with a specified psfx file "*******" (full path to psfx file, should be OK with spaces if enclosed in ""). The normal dialog where you select the psfx will not appear. |
+| -port **** | open a UDP port **** (integer number) to receive UDP commands and status requests.|
+| -wavfilefolder "****" | Set the folder of wav files for sound acquisition module |
+| -binaryfolder "****" | Set the folder for binary file storage (will be created) |
+| -databasefile "****" | Set the database name for storage (SQLite only, created automatically |
+| -autostart | Processing will start automatically once modules are loaded |
+| -autoexit | PAMGuard will exit as soon as processing of multiple files is complete |
+| -reprocessoption | Tell PAMGuard what to do if there are existing data in the binary output or the database. Options are STARTNORMAL, CONTINUECURRENTFILE, CONTINUENEXTFILE, OVERWRITEALL, DONTSSTART |
+| -multicast | Multicast addree and port for commands from the Batch Processor |
+| -netSend.id1 | First id code for messaging between PAMGuard instances (e.g. to batch processor) |
+| -netSend.id2 | Second id code for messaging between PAMGuard instances (e.g. to batch processor) |
+
+
+Several commands are most sensibly used together, for instance if you launch PAMGuard without the GUI, you'll need to also set the -psf option and may also want to use the -port option to control PAMGuard via [[UDP commands|UDP-Commands]]. 
