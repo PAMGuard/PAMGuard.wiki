@@ -1,5 +1,3 @@
-# Deep Learning JSON format
-
 ## Introduction
 
 The PAMGuard deep learning module is able to import most Tensorflow, PyTorch or ONNX models. However, for PAMGuard to be able to use these models for species classificaiton it needs to know what particular type of input a model requires and how to convert sounds or detections into that input. These inputs and subsequent outputs can be different for each model and so PAMGuard requires an additonal snippet of metadata attached to every model to be able to successfully import and use different deep learning classifiers. 
