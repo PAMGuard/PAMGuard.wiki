@@ -1,3 +1,5 @@
+----UNDER CONSTRUCTION----
+
 # Introduction
 
 The PAMGuard deep learning module is able to import most Tensorflow, PyTorch or ONNX models. However, for PAMGuard to be able to use these models for species classification it needs to know what particular type of input a model requires and how to convert sounds or detections into that input. These inputs and subsequent outputs can be different for each model and so PAMGuard requires an additional snippet of metadata attached to every model to be able to successfully import and use different deep learning classifiers.
@@ -9,14 +11,21 @@ PAMGuard has multiple ways to import models, however, they all require this meta
 
 # Deep learning JSON format - the basics
 
-# Data Transforms
+## Data Transforms
 
-## PREEMPHSIS
+### PREEMPHSIS (pre_emph)
 
 Basic filter which reduces lower frequencies.
 <p>
-One associated parameter- the pre-emphasis factor between 0 and 1 which
-defines the degree of filtering.
+Parameters
+<p>
+`factor` the pre-emphasis factor between 0 and 1 which defines the degree of filtering.
+
+Example
+```
+JSON
+
+```
 
 ## DECIMATE_SCIPY
 
