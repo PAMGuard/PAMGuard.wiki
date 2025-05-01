@@ -11,9 +11,13 @@ PAMGuard has multiple ways to import models, however, they all require this meta
 
 # Deep learning JSON format - the basics
 
+We will use the following JSON file as an example to work on
+
+## Describing the model
+
 ## Data Transforms
 
-### PREEMPHSIS (pre_emph)
+### PREEMPHSIS pre_emph
 
 Basic filter which reduces lower frequencies.
 <p>
@@ -27,13 +31,14 @@ JSON
 
 ```
 
-## DECIMATE_SCIPY
+## DECIMATE_SCIPY (decimate_scipy)
 
 Decimates the signal to a high or lower amplitude including anti-aliasing
-filters. Note this uses a method of decimation similar to scipy.
+filters. Note this uses a method of decimation similar to scipy which is widely used in Python.
 <p>
-One associated parameter- the sample-rate in samples per second to decimate
-or interpolate to.
+Parameters
+
+Example
 
 ## DECIMATE
 
