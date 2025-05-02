@@ -11,7 +11,7 @@ PAMGuard has multiple ways to import deep learning models, however, they all req
 
 # PAMGuard's deep learning JSON schema - the basics
 
-We will use the following example JSON file which is used to implement a North Atlantic right whale up-call network by Shiu and Palmer et al. 2019. The right whale model was develpoped using TensorFlow accepts a normalised spectrgram image of a specific size as an input returning a binary result as to whether the spectrogram contains a right whale up call or not. The entire JSON metadata required is as follows. 
+We will use the following example JSON file which is used to implement a North Atlantic right whale up-call network by Shiu and Palmer et al. 2019. The right whale model was developed using TensorFlow accepts a normalised spectrgram image of a specific size as an input returning a binary result as to whether the spectrogram contains a right whale up call or not. The entire JSON metadata required is as follows.
 
 ```json
 {
@@ -66,33 +66,33 @@ We will use the following example JSON file which is used to implement a North A
 }
 ```
 
-This is saved as a `.pdtf' file which can be zipped up with the Tensorflow model and imported directly into PAMGuard. We will use this example as reference to briefly describe the different fields required with the next section describing each field and all possible paramters in detail
+This is saved as a `.pdtf` file which can be zipped up with the Tensorflow model and imported directly into PAMGuard. We will use this example as reference to briefly describe the different fields required with the next section describing each field and all possible parameters in detail
 
 ## Describing the right whale model
-The JSON data contains multiple fields. We will take each of these in turn and describe how it contributes toimporting the right whale model into PAMGuard. 
+The JSON data contains multiple fields. We will take each of these in turn and describe how it contributes toimporting the right whale model into PAMGuard.
 
-`framework_info` describes the broad framework that PAMGuard will use to import the model. `bespoke` indicates that the model does not belong to a known deep learning frameowork e.g. Koogu, Ketos, AnimalSpot or DelphinID. 
+`framework_info` describes the broad framework that PAMGuard will use to import the model. `bespoke` indicates that the model does not belong to a known deep learning framework e.g. Koogu, Keras, AnimalSpot or DelphinID.
 
-`model_info` describes the expected shape of the input and output data. Here the `input_shape` is [-1, 40, 40, 1] means we expect a 40x40 pixel image with on colour value. The -1 means that we can send a stack of images to the models. `output_shape` of [-1,2] means that for each image we expect two results; in this case the first value is the probability of the image being a right whale up-call and the second value is the probability of the image being noise.
+`model_info` describes the expected shape of the input and output data. Here the `input_shape` is [-1, 40, 40, 1] means we expect a 40x40 pixel image with one colour value. The -1 means that we can send a stack of images to the models. `output_shape` of [-1,2] means that for each image we expect two results; in this case the first value is the probability of the image being a right whale up-call and the second value is the probability of the image being noise.
 
-`class_info` tells PAMGuard how to interpret the output data. Usually this means naming the output results, in this case "Noise" and "Right Whale" show that the first ouput result tells us the probability that the deep learning model things the image is noise and second results the probability that the image is an up-call. 
+`class_info` tells PAMGuard how to interpret the output data. Usually this means naming the output results, in this case "Noise" and "Right Whale" show that the first output result tells us the probability that the deep learning model things the image is noise and second results the probability that the image is an up-call.
 
-`transforms` is by far the most complex field in the JSON scheme. It consists of a list of transforms that sequentially transform the input data to a format required by PAMGuard to run a deep learning model. In the majority of cases the input data is a snippet of raw audio data. however, inputs can be detections or groups of detections depending on the defined `framework`. Here there are 4 transforms which convert a raw audio snippet 2000 ms long (see `seg_size`) into a 40x40 image for the deep learning model.
-* `load_audio' decimates or up samples the audio data depending on `sr` which is the sample rate in samples per second
-* `spectrogram' converts the raw audio from `load_audio` into a spectrogram with an FFT length of 256 samples (`fft`) and an FFT hop of 100 samples (`hop`). 
-* `freq_compression' take the 2D data from `spectrogram`, crops the data between `fmin` and `fmax` in Hz and then interpolates the y-axis data so that it is 40 `b`ins` in size. 
-* `norm_row_sum' performs a row normalisation on the cropped image from `freq_compression'. This transform has no associated paramaters. 
+`transforms` is by far the most complex field in the JSON scheme. It consists of a list of transforms that sequentially transform the input data to a format required by PAMGuard to run a deep learning model. In the majority of cases the input data is a snippet of raw audio data. however, inputs can be detections or groups of detections depending on the defined framework. Here there are 4 transforms which convert a raw audio snippet 2000 ms long (see `seg_size`) into a 40x40 image for the deep learning model.
+* `load_audio` decimates or up samples the audio data depending on `sr` which is the sample rate in samples per second
+* `spectrogram` converts the raw audio from `load_audio` into a spectrogram with an FFT length of 256 samples (`fft`) and an FFT hop of 100 samples (`hop`). 
+* `freq_compression` take the 2D data from `spectrogram`, crops the data between `fmin` and `fmax` in Hz and then interpolates the y-axis data so that it is 40 `b`ins` in size. 
+* `norm_row_sum` performs a row normalisation on the cropped image from `freq_compression`. This transform has no associated paramaters. 
 
-After these transforms there is a 40x40 image which can be used as input for the deep learning model
+v
 
 `description` is simply a human readable description so a user understands what these metadata are for. It is not used in PAMGuard.
 
-`version_info`: indicates the version of the metadata standard used. Currently this is 1.
+`version_info` indicates the version of the metadata standard used. Currently this is 1.
 
-`seg_size` defines the segment size. In general the deep learning classifer works by segmenting raw sound data. Tne segment_size is the size of raw data required by the model in milliseconds. Here the right whale model always requires 2000 ms ofd raw audio to convert to an image. 
+`seg_size` defines the segment size. In general the deep learning classifer works by segmenting raw sound data. Tne segment_size is the size of raw data required by the model in milliseconds. Here the right whale model always requires 2000 ms ofd raw audio to convert to an image.
 
 # PAMGuard's deep learning JSON schema
-The abvoe example provides a basic idea of the JSON scheme. The point of this methodology is to make a flexible system to allow PAMGuard to run multiple types of deep leanring model. This means there are many options of to the schema, especially for `transforms`. The following is the complete documetnation of the json schema for PAMGuard, describing each field reuqired and associated paramters. 
+The above example provides a basic idea of the JSON scheme. The point of this methodology is to make a flexible system to allow PAMGuard to run multiple types of deep learning model. This means there are many options of to the schema, especially for `transforms`. The following is the complete documentation of the JSON schema for PAMGuard, describing each field required and associated parameters.
 
 ### PREEMPHSIS pre_emph
 
