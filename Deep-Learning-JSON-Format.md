@@ -83,8 +83,6 @@ The JSON data contains multiple fields. We will take each of these in turn and d
 * `freq_compression` take the 2D data from `spectrogram`, crops the data between `fmin` and `fmax` in Hz and then interpolates the y-axis data so that it is 40 `b`ins` in size. 
 * `norm_row_sum` performs a row normalisation on the cropped image from `freq_compression`. This transform has no associated paramaters. 
 
-v
-
 `description` is simply a human readable description so a user understands what these metadata are for. It is not used in PAMGuard.
 
 `version_info` indicates the version of the metadata standard used. Currently this is 1.
