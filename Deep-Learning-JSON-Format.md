@@ -92,6 +92,7 @@ After these transforms there is a 40x40 image which can be used as input for the
 `seg_size` defines the segment size. In general the deep learning classifer works by segmenting raw sound data. Tne segment_size is the size of raw data required by the model in milliseconds. Here the right whale model always requires 2000 ms ofd raw audio to convert to an image. 
 
 # PAMGuard's deep learning JSON schema
+The abvoe example provides a basic idea of the JSON scheme. The point of this methodology is to make a flexible system to allow PAMGuard to run multiple types of deep leanring model. This means there are many options of to the schema, especially for `transforms`. The following is the complete documetnation of the json schema for PAMGuard, describing each field reuqired and associated paramters. 
 
 ### PREEMPHSIS pre_emph
 
