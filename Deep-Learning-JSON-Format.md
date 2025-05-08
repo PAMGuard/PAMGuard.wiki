@@ -92,52 +92,102 @@ The JSON data contains multiple fields. We will take each of these in turn and d
 # PAMGuard's deep learning JSON schema
 The above example provides a basic idea of the JSON scheme. The point of this methodology is to make a flexible system to allow PAMGuard to run multiple types of deep learning model. This means there are many options of to the schema, especially for `transforms`. The following is the complete documentation of the JSON schema for PAMGuard, describing each field required and associated parameters.
 
-### PREEMPHSIS pre_emph
+### PREEMPHSIS (pre_emph)
 
 Basic filter which reduces lower frequencies.
-<p>
-Parameters
-<p>
+
+_Parameters_
+
 `factor` the pre-emphasis factor between 0 and 1 which defines the degree of filtering.
 
 Example
+```json
+ {
+  "name": "pre_emph",
+  "params": {"pre_empf_factor": 0.98}
+ }
 ```
-JSON
 
-```
-
-## DECIMATE_SCIPY (decimate_scipy)
+### DECIMATE_SCIPY (decimate_scipy)
 
 Decimates the signal to a high or lower amplitude including anti-aliasing
 filters. Note this uses a method of decimation similar to scipy which is widely used in Python.
-<p>
-Parameters
 
-Example
+_Parameters_
 
-## DECIMATE
+`sr` - the samples in samples per second to decimate or up-sample to. 
+
+_Example_
+
+```json
+{
+  "name": "load_audio_scipy",
+  "params": {"sr": 48000}
+ }
+```
+
+## DECIMATE (load_audio)
 
 Decimates the signal to a high or lower amplitude including anti-aliasing
-filters.
-<p>
-One associated parameter- the sample-rate in samples per second to decimate
-or interpolate to.
+filters - this method of decimating is simialr to PAMGuard's decimator. 
 
-## TRIM
+
+_Parameters_
+
+`sr` - the samples in samples per second to decimate or up-sample to. 
+
+_Example_
+
+```json
+{
+  "name": "load_audio",
+  "params": {"sr": 48000}
+ }
+```
+
+## TRIM (trim)
 
 Trims the acoustic data to new length.
-<p>
-Two associated parameters- the start and end sample to keep
 
-## PEAK_TRIM
+_Parameters_
+
+`min` - the start sample counting from 0 to trim from. 
+`max` - the start sample counting from 0 to trim to
+
+_Example_
+
+```json
+ {
+  "name": "trim",
+  "params": {
+   "min": 0,
+   "max": 2048
+  }
+```
+
+## PEAK_TRIM (peak_trim)
 
 Trims the acoustic data to new length around the peak of the waveform
-<p>
-Two associated parameters- padding and peak search type. Padding is the
-number of samples to trim to. So for example 128 samples keeps 64 samples
-before the peak and 64 samples after. The second parameter is an int flag for
-the type of peak search. Peak search types are 1 - max peak - select the max
-value in the waveform as a peak.
+
+_Parameters_
+
+`pad`  the number of samples to trim to. So for example 128 samples keeps 64 samples
+before the peak and 64 samples after. 
+
+`peak_method`  an int flag for the type of peak search. Peak search types are 0 - max peak - select the max
+value in the waveform as a peak. More methods may be implemented in future releases
+
+_Example_
+
+```json
+{
+  "name": "peak_trim",
+  "params": {
+   "pad": 128,
+   "peak_method": 0
+  }
+ }
+```
 
 ## NORMALISE_WAV
 
