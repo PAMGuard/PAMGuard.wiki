@@ -92,6 +92,29 @@ The JSON data contains multiple fields. We will take each of these in turn and d
 # PAMGuard's deep learning JSON schema
 The above example provides a basic idea of the JSON scheme. The point of this methodology is to make a flexible system to allow PAMGuard to run multiple types of deep learning model. This means there are many options of to the schema, especially for `transforms`. The following is the complete documentation of the JSON schema for PAMGuard, describing each field required and associated parameters.
 
+## General
+
+
+## Transforms
+
+### Framework information (framework_info)
+
+Identifies the framework that PAMGuard will use to run the deep learning model. Current frameworks are:
+
+- Bespoke - a Tensorflow or PyTorch model trained using bespoke code
+- ketos - models trained in the [Ketos library]()
+- animalspot - models trained in the [animalspot library]()
+- koogu - models trained in the [koogu library]()
+- delphinid - [delphinID]() models.
+- deepacoustics - [deepAcoustics]() models.
+
+
+_Example_
+
+```json
+ "framework_info": {"framework": "Bespoke"},
+```
+
 ### PREEMPHSIS (pre_emph)
 
 Basic filter which reduces lower frequencies.
@@ -100,7 +123,8 @@ _Parameters_
 
 `factor` the pre-emphasis factor between 0 and 1 which defines the degree of filtering.
 
-Example
+_Example_
+
 ```json
  {
   "name": "pre_emph",
@@ -126,7 +150,7 @@ _Example_
  }
 ```
 
-## DECIMATE (load_audio)
+### DECIMATE (load_audio)
 
 Decimates the signal to a high or lower amplitude including anti-aliasing
 filters - this method of decimating is simialr to PAMGuard's decimator. 
@@ -145,13 +169,14 @@ _Example_
  }
 ```
 
-## TRIM (trim)
+### TRIM (trim)
 
 Trims the acoustic data to new length.
 
 _Parameters_
 
 `min` - the start sample counting from 0 to trim from. 
+
 `max` - the start sample counting from 0 to trim to
 
 _Example_
@@ -165,7 +190,7 @@ _Example_
   }
 ```
 
-## PEAK_TRIM (peak_trim)
+### PEAK_TRIM (peak_trim)
 
 Trims the acoustic data to new length around the peak of the waveform
 
@@ -189,38 +214,115 @@ _Example_
  }
 ```
 
-## NORMALISE_WAV
+### NORMALISE_WAV (normalize_wav)
 
-Normalises the waveform to zero mean and standard deviation of 1.
+Normalises the waveform using various different methods of normalisation. 
+
 <p>
-Three associated parameters - the target mean and std for the nomralization e.g. 0 and 1 are often used.
-Parameter 3 is an integer which defines which type of normalisation to use.
-KETOSNORM is the ketos method.
-PGNORM is the PAMGuard method.
-MEANNORM is a standard subtract the mean and divide by absolute value.
+Three associated parameters - the target mean and standard deviation for the nomralization e.g. 0 and 1 are often used.
 
-## FILTER
+_Parameters_
 
-Filter a waveform.
+```mean``` the target mean assumng a full scale range between -1 and 1.
+
+```std``` the targer standa deviation assuming a full scale range between -1 and 1. 
+
+```type``` the type of normalisaton to use. 
+
+* PGNORM - 0 - standard PAMGuard method
+* KETOSNORM - 1 - subtract the mean and then divide by the target mean and multiply target standard deviation. Used by the Ketos library. 
+* MEANNORM - 2 - is a standard subtract the mean and divide by absolute value.
+* ZSCORE - 3 - Transform  waveform data such that the mean value becomes zero and the standard deviation becomes one
+
+_Example_
+
+Here there are no settings and so the normalisation defaults to MEANNORM. 
+
+```json
+{
+  "name": "normalize_wav",
+  "params": {}
+}
+```
+
+Here, the target means and standard deviation are defined and the type is 3 - so  a ZSCORE normalisation. 
+
+
+```json
+{
+    "name": "normalize_wav",
+    "params": {
+          "mean": 0.0,
+          "std": 1.0,
+          "type": 3
+     }
+}
+```
+
+### FILTER (filter)
+
+Filter a waveform using a Butterworth or Chebyshev filter. 
+
 <p>
-Five associated parameters
-* Filter type (int) - low pass = 0, high pass = 1, band pass = 2
-* Filter order(int) - the filter order.
-* Filter method (int) - Butterworth = 0, Chebyshev = 1
-* Low cut frequency - ignored when using low pass
-* High cut frequency - ignored when using high pass
 
-## SPECTROGRAM
+_parameters_
+
+```filtertype``` low pass = 0, high pass = 1, band pass = 2
+
+```order ``` the order of the filter
+
+```filtermethod ``` the filter method to use. Butterworth = 0, Chebyshev = 1
+
+```lowcut ``` the low cut frequency in Hz - ignored when using low pass filtertype
+
+```highcut``` the high cut frequency in Hz - ignored when using high pass filtertype
+
+_Example_
+
+A band pass filter between 10 and 20000 Hz. 
+
+```json
+{
+  "name": "filter_wav",
+  "params": {
+   "lowcut": 10,
+   "highcut": 20000,
+   "filtertype": 1,
+   "filtermethod": 2,
+   "order": 2
+  }
+}
+```
+
+## SPECTROGRAM (spectrogram)
 
 Converts a waveform to a spectrogram
-<p>
-Two associated parameters - the FFT length and FFT hop size in samples. The
-hop is the number of samples from the start of the last FFT window to move.
+
+_parameters_
+
+
+```fft``` the FFT length in samples
+
+```hop``` the FFT hop in samples. The hop is the number of samples from the start of the last FFT window to move- so a hop the same as fft means windows do not overlap. 
+
+
+_Example_
+
+```json
+ {
+  "name": "spectrogram",
+  "params": {
+   "fft": 1024,
+   "hop": 8
+  }
+ }
+```
 
 ## SPECTROGRAMKETOS
 
 Converts a waveform to a spectrogram in exactly the same as the Ketos library
 <p>
+
 Two associated parameters - the FFT length and FFT hop size in samples. The
 hop is the number of samples from the start of the last FFT window to move.
 The third parameter is window size which is in seconds.
