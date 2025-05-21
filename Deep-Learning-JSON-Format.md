@@ -158,7 +158,7 @@ _Example_
  }
 ```
 
-### Descriptionm (description)
+### Description (description)
 
 A description of the metadata - add human readable extra info here. Not used in PAMGuard. 
 
