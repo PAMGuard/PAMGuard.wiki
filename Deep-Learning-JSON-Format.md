@@ -471,7 +471,7 @@ _Example_
  }
 ```
 
-### SPECNORMALISEROWSUM (norm_row_sum)
+#### SPECNORMALISEROWSUM (norm_row_sum)
 
 Normalises the spectrogram by summing squared rows and dividing by the square root of the sum.
 
