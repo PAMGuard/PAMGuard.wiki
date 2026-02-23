@@ -10,6 +10,7 @@ Some of these are under development and may not be currently available or stable
 | ------ | ------- |
 | -v | run in Viewer mode |
 | -m | run in mixed mode |
+| -c | give the user a dialog with a choice to run in normal or viewer mode |
 | -nogui | run without the graphical user interface |
 | -debugout | additional debug output to console |
 | -psf "*******" | launch with a specified psfx file "*******" (full path to psfx file, should be OK with spaces if enclosed in ""). The normal dialog where you select the psfx will not appear. |
