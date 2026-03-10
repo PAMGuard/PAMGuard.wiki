@@ -24,6 +24,9 @@ Some of these are under development and may not be currently available or stable
 | -multicast | Multicast addree and port for commands from the Batch Processor |
 | -netSend.id1 | First id code for messaging between PAMGuard instances (e.g. to batch processor) |
 | -netSend.id2 | Second id code for messaging between PAMGuard instances (e.g. to batch processor) |
+| -scname | Name of the sound card to use, e.g. "Microphone (USB2.0 MIC)" |
+| -scnumber | Number of the sound card to use, e.g. 0, 1, etc ... |
+
 
 
 Several commands are most sensibly used together, for instance if you launch PAMGuard without the GUI, you'll need to also set the -psf option and may also want to use the -port option to control PAMGuard via [[UDP commands|UDP-Commands]]. 
