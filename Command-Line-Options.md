@@ -15,7 +15,8 @@ Some of these are under development and may not be currently available or stable
 | -debugout | additional debug output to console |
 | -psf "*******" | launch with a specified psfx file "*******" (full path to psfx file, should be OK with spaces if enclosed in ""). The normal dialog where you select the psfx will not appear. |
 | -port **** | open a UDP port **** (integer number) to receive UDP commands and status requests.|
-| -wavfilefolder "****" | Set the folder of wav files for sound acquisition module |
+| -wavfilefolder "****" | Set the folder of wav files for sound acquisition module and / or the sound recorder (it's very unlikely that you'll have both in the same configuration - the acquisition folder when reprocessing, the output recording folder when acquiring in real time)|
+| -recording.Prefix "****" | Prefix for sound recorder output files, written before the file start date. |
 | -binaryfolder "****" | Set the folder for binary file storage (will be created) |
 | -databasefile "****" | Set the database name for storage (SQLite only, created automatically |
 | -autostart | Processing will start automatically once modules are loaded |
