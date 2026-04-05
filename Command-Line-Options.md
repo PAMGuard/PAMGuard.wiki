@@ -27,7 +27,7 @@ Some of these are under development and may not be currently available or stable
 | -netSend.id2 | Second id code for messaging between PAMGuard instances (e.g. to batch processor) |
 | -scname | Name of the sound card to use, e.g. "Microphone (USB2.0 MIC)" |
 | -scnumber | Number of the sound card to use, e.g. 0, 1, etc ... |
-| -nmeaport | COM Port name for NMEA Acquisition |
+| -nmeaport | COM Port name for NMEA Acquisition, or auto to find NMEA data automatically |
 
 
 
